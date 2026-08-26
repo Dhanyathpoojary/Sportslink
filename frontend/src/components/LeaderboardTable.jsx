@@ -1,0 +1,6 @@
+import { motion } from 'framer-motion'
+
+const rankColors = ['text-sport-gold', 'text-slate-500', 'text-sport-bronze']
+export default function LeaderboardTable({ entries = [] }) {
+  return <div className="card overflow-hidden p-0"><div className="overflow-x-auto"><table className="w-full text-sm"><thead className="bg-slate-100 text-slate-500 uppercase text-xs"><tr><th className="text-left px-4 py-3">Rank</th><th className="text-left px-4 py-3">Name</th><th className="text-left px-4 py-3">Roles</th><th className="text-left px-4 py-3">Sports</th><th className="text-left px-4 py-3">Badge</th><th className="text-right px-4 py-3">Points</th></tr></thead><tbody>{entries.map((e, i) => <motion.tr key={e.userId} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.03 }} className="border-t border-slate-100 hover:bg-slate-50"><td className={`px-4 py-3 font-bold ${rankColors[i] || 'text-slate-400'}`}>#{i + 1}</td><td className="px-4 py-3 font-medium text-slate-800">{e.fullName}</td><td className="px-4 py-3 text-slate-500">{e.roles?.join(', ')}</td><td className="px-4 py-3 text-slate-500">{e.sports?.join(', ')}</td><td className="px-4 py-3 text-slate-500">{e.topBadge}</td><td className="px-4 py-3 text-right font-bold text-sport-primary">{e.points}</td></motion.tr>)}</tbody></table></div></div>
+}

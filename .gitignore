@@ -1,0 +1,18 @@
+# Backend
+backend/target/
+backend/.mvn/
+backend/uploads/
+backend/.env
+*.class
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# General
+.env
+.DS_Store
+*.log
+.idea/
+.vscode/
